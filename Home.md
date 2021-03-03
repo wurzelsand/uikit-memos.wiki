@@ -8,5 +8,4 @@
 * [String als Bild ohne Ränder](String-als-Bild-ohne-Ränder)
 * [Swipe Pages](Swipe-Pages)
 * [UIBezierPath und CIFilter](UIBezierPath-und-CIFilter)
-* [UIKit Memos](UIKit-Memos)
 * [Verketten von affinen Transformationen](Verketten-von-affinen-Transformationen)
