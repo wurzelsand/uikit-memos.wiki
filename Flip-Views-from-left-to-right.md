@@ -2,6 +2,8 @@
 
 ## Aufgabe:
 
+<a><img src="images/flip-from-left-to-right.gif"></a>
+
 Wir haben zwei Label-Views, nur eines davon ist jeweils sichtbar. Wird der Bildschirm berührt, sollen die beiden Views über eine Rotation von links nach rechts ihre Plätze tauschen. Zunächst die konventionelle Lösung:
 
 ```swift
@@ -72,8 +74,6 @@ func flipTransition(from fromView: UIView,
     ???
 }
 ```
-
-<a><img src="images/flip-from-left-to-right.gif"></a>
 
 Implementiere `flipTransition`.
 
