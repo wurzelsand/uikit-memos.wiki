@@ -29,6 +29,18 @@ Wir wollen, dass alle sechs möglichen Kombinationsmöglichkeiten von 3 affinen 
 ## Ausführung
 
 ```swift
+import UIKit
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let redView = RedView(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        redView.center = view.center
+        view.addSubview(redView)
+    }
+}
+
 class RedView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
