@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-<a><img src="media/zapfino-cropped.png" width = 400></a>
+<a><img src="images/zapfino-cropped.png" width = 400></a>
 
 ## Ausführung
 
