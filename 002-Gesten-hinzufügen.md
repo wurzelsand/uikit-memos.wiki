@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-<a><img src="media/add-gestures-to-imageview.gif" width=300></a>
+<a><img src="images/add-gestures-to-imageview.gif" width=300></a>
 
 ## Ausführung
 
