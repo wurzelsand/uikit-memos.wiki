@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-<a><img src="media/button-from-image.gif" width=300></a>
+<a><img src="https://github.com/wurzelsand/uikit-memos/media/button-from-image.gif" width=300></a>
 
 ## Ausführung
 
