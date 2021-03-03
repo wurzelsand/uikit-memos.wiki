@@ -73,7 +73,7 @@ func flipTransition(from fromView: UIView,
 }
 ```
 
-<a><img src="media/flip-from-left-to-right.gif"></a>
+<a><img src="images/flip-from-left-to-right.gif"></a>
 
 Implementiere `flipTransition`.
 
