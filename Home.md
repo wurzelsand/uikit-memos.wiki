@@ -7,3 +7,4 @@
 * [Sprite Atlas](Sprite-Atlas)
 * [String als Bild ohne Ränder](String-als-Bild-ohne-Ränder)
 * [Swipe Pages](Swipe-Pages)
+* [UIBezierPath und CIFilter](UIBezierPath-und-CIFilter)
