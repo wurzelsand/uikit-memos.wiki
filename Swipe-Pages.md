@@ -2,7 +2,7 @@
 
 ## Aufgabe:
 
-<img src="media/swipe-pages.gif">
+<img src="images/swipe-pages.gif">
 
 Ich habe einen View-Typ für Monate und einen für Wochentage. Sie sollen eine horizontale Reihe bilden, die ich mit dem Finger verschieben kann.
 
