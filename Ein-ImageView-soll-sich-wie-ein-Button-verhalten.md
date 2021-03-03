@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-<a><img src="images/button-from-image.gif" width=300></a>
+<img src="images/button-from-image.gif" width=300>
 
 ## Ausführung
 
