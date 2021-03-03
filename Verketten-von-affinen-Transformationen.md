@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-<a><img src="media/chain-transformations.gif"></a>
+<a><img src="images/chain-transformations.gif"></a>
 
 Wir haben eine Ableitung eines `UIViews`:
 
