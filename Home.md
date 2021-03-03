@@ -4,3 +4,4 @@
 * [Flip Views from left to right](Flip-Views-from-left-to-right)
 * [Gesten hinzufügen](Gesten-hinzufügen)
 * [PDF to Image](PDF-to-Image)
+* [Sprite Atlas](Sprite-Atlas)
