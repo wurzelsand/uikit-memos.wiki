@@ -4,7 +4,7 @@
 
 Zeichne ein Dreieck und wende einen Filter darauf an.
 
-<a><img src="media/uibezierpath-cifilter.png" width="300"></a>
+<a><img src="images/uibezierpath-cifilter.png" width="300"></a>
 
 ## Ausführung
 
