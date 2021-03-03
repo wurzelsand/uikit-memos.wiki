@@ -5,3 +5,4 @@
 * [Gesten hinzufügen](Gesten-hinzufügen)
 * [PDF to Image](PDF-to-Image)
 * [Sprite Atlas](Sprite-Atlas)
+* [String als Bild ohne Ränder](String-als-Bild-ohne-Ränder)
