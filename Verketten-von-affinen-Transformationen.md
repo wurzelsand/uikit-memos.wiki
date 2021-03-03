@@ -187,3 +187,84 @@ extension CATransform3D {
     }
 }
 ```
+
+Eher bieten sich aber Erweiterungen von `CALayer` an:
+
+```swift
+extension CALayer {
+    var xRotation: CGFloat {
+        get {
+            value(forKeyPath: "transform.rotation.x") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.rotation.x")
+        }
+    }
+    var yRotation: CGFloat {
+        get {
+            value(forKeyPath: "transform.rotation.y") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.rotation.y")
+        }
+    }
+    var zRotation: CGFloat {
+        get {
+            value(forKeyPath: "transform.rotation.z") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.rotation.z")
+        }
+    }
+    var xScale: CGFloat {
+        get {
+            value(forKeyPath: "transform.scale.x") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.scale.x")
+        }
+    }
+    var yScale: CGFloat {
+        get {
+            value(forKeyPath: "transform.scale.y") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.scale.y")
+        }
+    }
+    var zScale: CGFloat {
+        get {
+            value(forKeyPath: "transform.scale.z") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.scale.z")
+        }
+    }
+    var xTranslation: CGFloat {
+        get {
+            value(forKeyPath: "transform.translation.x") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.translation.x")
+        }
+    }
+    var yTranslation: CGFloat {
+        get {
+            value(forKeyPath: "transform.translation.y") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.translation.y")
+        }
+    }
+    var zTranslation: CGFloat {
+        get {
+            value(forKeyPath: "transform.translation.z") as! CGFloat
+        }
+        set {
+            setValue(newValue, forKeyPath: "transform.translation.z")
+        }
+    }
+}
+```
+
+Dabei muss aber unbedingt beachtet werden: Beim Setzen der Eigenschaften spielt die Reihenfolge keine Rolle. Das Ergebnis scheint immer in der Reihenfolge: 1.) Skalierung, 2.) Rotierung und 3.) Verschiebung ermittelt zu werden(?). Fest steht aber, dass Transformationen von `CATranslation3D` und `CGAffineTransformation` die sich in ihrer Reihenfolge unterscheiden, die gleichen Ergebnisse von *rotation*, *scale* und *translation* liefern obwohl sich die Ergebnisse sichtbar voneinander unterscheiden. Beim Vergleichen der Matrizen (`Transform3D`) sehe ich außerdem Unterschiede in *m21* und *m22*.
