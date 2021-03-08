@@ -164,7 +164,7 @@ class ViewController: UIViewController {
         quad.backgroundColor = .green
         view.addSubview(quad)
         quad.center = view.center
-        quad.layer.transform = CATransform3DConcat(firstTransformation, secondTransformation)
+        quad.layer.transform = firstTransformation + secondTransformation
         drawPoint(CGPoint(x: 125.9898697928, y: 209.0237430331))
     }
     
@@ -173,6 +173,12 @@ class ViewController: UIViewController {
         pointView.backgroundColor = color
         pointView.center = point
         view.addSubview(pointView)
+    }
+}
+
+extension CATransform3D {
+    static func +(left: CATransform3D, right: CATransform3D) -> CATransform3D {
+        CATransform3DConcat(left, right)
     }
 }
 ```
