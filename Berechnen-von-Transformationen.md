@@ -7,6 +7,12 @@
 Gegeben sind zwei Transformations-Matrizen:
 
 ```swift
+extension CATransform3D {
+    static func +(left: CATransform3D, right: CATransform3D) -> CATransform3D {
+        CATransform3DConcat(left, right)
+    }
+}
+
 class ViewController: UIViewController {
     
     var quad = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 150))
@@ -179,6 +185,108 @@ class ViewController: UIViewController {
 extension CATransform3D {
     static func +(left: CATransform3D, right: CATransform3D) -> CATransform3D {
         CATransform3DConcat(left, right)
+    }
+}
+```
+
+## Anmerkungen
+
+Man könnte eine Multiplikation von Matrizen selbst implementieren, wobei dies bereits `CATransform3DConcat()` tut:
+
+```swift
+extension CATransform3D {
+    private var rows: [[CGFloat]] {
+        [[m11, m12, m13, m14],
+         [m21, m22, m23, m24],
+         [m31, m32, m33, m34],
+         [m41, m42, m43, m44]]
+    }
+
+    private var columns: [[CGFloat]] {
+        [[m11, m21, m31, m41],
+         [m12, m22, m32, m42],
+         [m13, m23, m33, m43],
+         [m14, m24, m34, m44]]
+    }
+
+    private static var values: [[WritableKeyPath<CATransform3D, CGFloat>]] {
+        [[\.m11, \.m12, \.m13, \.m14],
+         [\.m21, \.m22, \.m23, \.m24],
+         [\.m31, \.m32, \.m33, \.m34],
+         [\.m41, \.m42, \.m43, \.m44]]
+    }
+
+    static func *(left: CATransform3D, right: CATransform3D) -> CATransform3D {
+        var transformation = CATransform3DIdentity
+        for row in 0...3 {
+            for column in 0...3 {
+                transformation[keyPath: values[row][column]] =
+                    left.rows[row] * right.columns[column]
+            }
+        }
+        return transformation
+    }
+}
+
+extension Array where Element == CGFloat {
+    static func *(row: [Element], column: [Element]) -> Element {
+        var sum: CGFloat = .zero
+        for i in 0..<Swift.min(row.count, column.count) {
+            sum += row[i] * column[i]
+        }
+        return sum
+    }
+}
+```
+
+Um einen Punkt zu transformieren könnten wir eine eigene Extension schreiben:
+
+```swift
+extension CGPoint {
+    func applying(_ transform: CATransform3D) -> CGPoint {
+        let w = x * transform.m14 + y * transform.m24 + transform.m44
+        let newX = (x * transform.m11 + y * transform.m21 + transform.m41) / w
+        let newY = (x * transform.m12 + y * transform.m22 + transform.m42) / w
+        return CGPoint(x: newX, y: newY)
+    }
+}
+```
+
+Eine derartige Extension gibt es bereits für `CGAffineTransformation`.
+
+Um alle Eckpunkte in den Koordinaten seines Superviews zu ermitteln:
+
+```swift
+extension UIView {
+    private func pointInSuperviewCoordinates(_ point: CGPoint) -> CGPoint {
+        // convert point to its own coordinates
+        let viewCoordinates = CGPoint(x: point.x - center.x,
+                                      y: point.y - center.y)
+        let transformedPoint = viewCoordinates.applying(transform)
+        // convert point to its superviews coordinates
+        let superviewCoordinates = CGPoint(x: transformedPoint.x + center.x,
+                                           y: transformedPoint.y + center.y)
+        return superviewCoordinates
+    }
+
+    var topLeftCorner: CGPoint {
+        return pointInSuperviewCoordinates(CGPoint(x: center.x - bounds.width / 2,
+                                                   y: center.y - bounds.height / 2))
+    }
+
+    var topRightCorner: CGPoint {
+        return pointInSuperviewCoordinates(CGPoint(x: center.x + bounds.width / 2,
+                                                   y: center.y - bounds.height / 2))
+    }
+
+    var bottomLeftCorner: CGPoint {
+        return pointInSuperviewCoordinates(CGPoint(x: center.x - bounds.width / 2,
+                                                   y: center.y + bounds.height / 2))
+    }
+
+    var bottomRightCorner: CGPoint {
+        return pointInSuperviewCoordinates(CGPoint(x: center.x + bounds.width / 2,
+                                                   y: center.y + bounds.height / 2))
     }
 }
 ```
