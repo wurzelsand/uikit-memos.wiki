@@ -83,15 +83,21 @@ class ViewController: UIViewController {
   </tbody>
 </table>
 
-Die Matrizen sollen nacheinander auf ein *UIView* der Größe 100x150 points angewendet werden. Das *UIView* befindet sich ursprünglich zentriert auf einem 428x926 points großen Bildschirm (iPhone 12 Pro Max). Berechne den oberen linken Punkt des *UIViews* nach den Transformierungen in Bildschirmkoordinaten. Zeichne an der berechneten Stelle einen roten Punkt, um das Ergebnis zu verifizieren.
+Die Matrizen sollen nacheinander auf ein grünes Rechteck, dargestellt mit einem *UIView* der Größe 100x150 points, angewendet werden. Das grüne Rechteck befindet sich ursprünglich zentriert auf einem 428x926 points großen Bildschirm (iPhone 12 Pro Max). Berechne den oberen linken Punkt des grünen Rechtecks nach den Transformierungen als Koordinaten des übergeordneten *UIViews*. Zeichne an der berechneten Stelle einen roten Punkt. War die Berechnung richtig, sollte sich der rote Punkt auf der linken oberen Ecke des transformierten Rechtecks befinden.
 
 ## Ausführung
 
-Zunächst multiplizieren wir beide Matrizen. Als Erinnerung zur Matrizen-Multiplikation: Zunächst ist die Matrizen-Multiplikation **nicht** kommutativ, das heißt die Reihenfolge spielt eine Rolle. Um nun z.B. den Wert für die 2. Zeile, 3. Spalte zu berechnen, werden alle Werte aus der **2. Zeile der linken Matrix** mit den entsprechenden Werten der **3. Spalte der rechten Matrix** multipliziert. Die ermittelten Produkte werden addiert und ergeben den gewünschten Wert:
+Zunächst multiplizieren wir beide Matrizen. 
 
-```python
-Ergebnis.m23 = Links.m21 * Rechts.m13 + Links.m22 * Rechts.m23 + Links.m23 * Rechts.m33 + Links.m24 * Rechts.m43 
-```
+Als Erinnerung zur Matrizen-Multiplikation:
+
+* Die Matrizen-Multiplikation ist **nicht** kommutativ, das heißt die Reihenfolge spielt eine Rolle.
+
+* Um z.B. den Wert für die 2. Zeile, 3. Spalte zu berechnen, werden alle Werte aus der **2. Zeile der linken Matrix** mit den entsprechenden Werten der **3. Spalte der rechten Matrix** multipliziert. Die ermittelten Produkte werden addiert und ergeben den gewünschten Wert:
+
+    ```python
+    Ergebnis.m23 = Links.m21 * Rechts.m13 + Links.m22 * Rechts.m23 + Links.m23 * Rechts.m33 + Links.m24 * Rechts.m43 
+    ```
 
 In unserem Fall erhalten wir folgende Matrix:
 
@@ -124,4 +130,6 @@ In unserem Fall erhalten wir folgende Matrix:
   </tbody>
 </table>
 
-Um nun den transformierten Punkt der oberen linken Ecke unseres *UIViews* zu berechnen, multiplizieren wir den Vektor zu jenem Punkt mit der Transformations-Matrix. **Wichtig: Der Ursprung des Koordinatensystems ist die Mitte des Views.** In unserem Fall wäre also der linke obere Punkt [-50, -75] im Koordinatensystems unseres *UIViews*.
+Um nun den Punkt der oberen linken Ecke des transformierten Rechtecks zu berechnen, multiplizieren wir den Vektor zu jenem Punkt mit der Transformations-Matrix. **Wichtig: Der Ursprung des Koordinatensystems ist die Mitte des Views, dessen Layer wir transformieren.**
+
+In unserem Fall wäre die linke obere Ecke der Punkt [-50, -75] im Koordinatensystems unseres grünen Rechtecks. Als Matrix: [-50, -75, 0, 1]. Die Matrix eines Punkts ist **keine** 4x1-Matrix mit einer Spalte sondern eine 1x4-Matrix mit einer Reihe. Daher sind auch die "Verschiebungswerte" dx
