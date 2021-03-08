@@ -296,3 +296,5 @@ extension UIView {
 ```
 
 * Die Eigenschaft `frame` ändert sich während der Transformierungen. Es ist das kleinste Rechteck, das das *UIView* umschließt, angegeben in den Koordinaten seines *Superviews*. Die Eigenschaften `center` und `bounds`, ebenfalls in den Koordinaten seines *Superviews*, ändern sich hingegen nicht.
+
+* siehe (open.gl/transformations)[https://open.gl/transformations]
