@@ -83,7 +83,7 @@ class ViewController: UIViewController {
   </tbody>
 </table>
 
-Die Matrizen sollen nacheinander auf ein *UIView* der Größe 100x150 points angewendet werden. Das *UIView* befindet sich ursprünglich zentriert auf einem 428x926 points großen Bildschirm. Berechne den oberen linken Punkt des *UIViews* nach den Transformierungen in Bildschirmkoordinaten. Zeichne an der berechneten Stelle einen roten Punkt, um das Ergebnis zu verifizieren.
+Die Matrizen sollen nacheinander auf ein *UIView* der Größe 100x150 points angewendet werden. Das *UIView* befindet sich ursprünglich zentriert auf einem 428x926 points großen Bildschirm (iPhone 12 Pro Max). Berechne den oberen linken Punkt des *UIViews* nach den Transformierungen in Bildschirmkoordinaten. Zeichne an der berechneten Stelle einen roten Punkt, um das Ergebnis zu verifizieren.
 
 ## Ausführung
 
@@ -123,3 +123,5 @@ In unserem Fall erhalten wir folgende Matrix:
     </tr>
   </tbody>
 </table>
+
+Um nun den transformierten Punkt der oberen linken Ecke unseres *UIViews* zu berechnen, multiplizieren wir den Vektor zu jenem Punkt mit der Transformations-Matrix. **Wichtig: Der Ursprung des Koordinatensystems ist die Mitte des Views.** In unserem Fall wäre also der linke obere Punkt [-50, -75] im Koordinatensystems unseres *UIViews*.
