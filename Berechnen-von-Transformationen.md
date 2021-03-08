@@ -193,6 +193,8 @@ extension CATransform3D {
 
 ## Anmerkungen
 
+* Der Ursprung des Koordinatensystems bleibt während aller Transformationen gleich. Er ist der Angelpunkt für Rotationen und Skalierungen!
+
 Man könnte eine Multiplikation von Matrizen selbst implementieren, wobei dies bereits `CATransform3DConcat()` tut:
 
 ```swift
@@ -292,3 +294,5 @@ extension UIView {
     }
 }
 ```
+
+* Die Eigenschaft `frame` ändert sich während der Transformierungen. Es ist das kleinste Rechteck, das das *UIView* umschließt, angegeben in den Koordinaten seines *Superviews*. Die Eigenschaften `center` und `bounds`, ebenfalls in den Koordinaten seines *Superviews*, ändern sich hingegen nicht.
