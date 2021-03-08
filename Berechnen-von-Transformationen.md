@@ -189,7 +189,7 @@ extension CATransform3D {
 }
 ```
 
-<a><img src="images/multitransformations.svg"></a>
+<a><img src="images/multitransformations.svg" width=400></a>
 
 ## Anmerkungen
 
