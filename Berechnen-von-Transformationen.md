@@ -134,4 +134,6 @@ Um nun den Punkt der oberen linken Ecke des transformierten Rechtecks zu berechn
 
 In unserem Fall wäre die linke obere Ecke der Punkt [-50, -75] im Koordinatensystems unseres grünen Rechtecks, als Matrix: [-50, -75, 0, 1]. Die Matrix eines Vektors ist im *UIKit* **keine** vertikale 4x1-Matrix mit einer Spalte sondern eine horizontale 1x4-Matrix mit einer Reihe. Daher wird eine einfache Verschiebung eines Vektors mit den ersten drei Werten der untersten Reihe erreicht (nicht wie in OpenGL mit den drei ersten Werten der rechten Spalte).
 
-Wir rechnen also [-50, -75, 0, 1] * Matrix = [-125.766694403090407, ]
+Wir rechnen also [-50, -75, 0, 1] * Matrix = [-125.766694403090407, -253.9762569669, 0, 1]
+
+Der letzte Wert in der Matrix ist eine "1". Man nennt ihn auch den "w"-Wert. Wenn er nicht "1" ist, müssen alle Werte durch diesen "w"-Wert geteilt werden.
