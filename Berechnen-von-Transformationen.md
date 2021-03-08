@@ -189,6 +189,8 @@ extension CATransform3D {
 }
 ```
 
+<a><img src="images/multitransformations.svg"></a>
+
 ## Anmerkungen
 
 Man könnte eine Multiplikation von Matrizen selbst implementieren, wobei dies bereits `CATransform3DConcat()` tut:
