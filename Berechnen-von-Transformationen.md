@@ -142,7 +142,7 @@ In unserem Fall wäre die linke obere Ecke der Punkt [-50, -75] im Koordinatensy
 
 Wir rechnen also [-50, -75, 0, 1] * Matrix = [-88.0101302072, -253.9762569669, 0, 1]
 
-Der letzte Wert in der Matrix ist eine "1". Man nennt ihn auch den "w"-Wert. Wenn er nicht "1" ist, müssen alle Werte durch diesen "w"-Wert geteilt werden.
+Der letzte Wert in der Matrix ist eine "1". Man nennt ihn auch den "w"-Wert. Wenn er nicht "1" ist, müssen alle Komponenten des Vektors durch diesen "w"-Wert geteilt werden.
 
 Wir addieren noch den Vector zum Ursprung des Koordinatensystems:
 
