@@ -2,7 +2,7 @@
 
 ## Aufgabe:
 
-<a><img src="images/six-transformations.png"></a>
+<a><img src="images/six-transformations.png" width=300></a>
 
 Gegeben sind zwei Transformations-Matrizen:
 
