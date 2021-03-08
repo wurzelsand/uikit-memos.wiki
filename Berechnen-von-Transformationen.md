@@ -132,4 +132,6 @@ In unserem Fall erhalten wir folgende Matrix:
 
 Um nun den Punkt der oberen linken Ecke des transformierten Rechtecks zu berechnen, multiplizieren wir den Vektor zu jenem Punkt mit der Transformations-Matrix. **Wichtig: Der Ursprung des Koordinatensystems ist die Mitte des Views, dessen Layer wir transformieren.**
 
-In unserem Fall wäre die linke obere Ecke der Punkt [-50, -75] im Koordinatensystems unseres grünen Rechtecks. Als Matrix: [-50, -75, 0, 1]. Die Matrix eines Punkts ist **keine** 4x1-Matrix mit einer Spalte sondern eine 1x4-Matrix mit einer Reihe. Daher sind auch die "Verschiebungswerte" dx
+In unserem Fall wäre die linke obere Ecke der Punkt [-50, -75] im Koordinatensystems unseres grünen Rechtecks, als Matrix: [-50, -75, 0, 1]. Die Matrix eines Vektors ist im *UIKit* **keine** vertikale 4x1-Matrix mit einer Spalte sondern eine horizontale 1x4-Matrix mit einer Reihe. Daher wird eine einfache Verschiebung eines Vektors mit den ersten drei Werten der untersten Reihe erreicht (nicht wie in OpenGL mit den drei ersten Werten der rechten Spalte).
+
+Wir rechnen also [-50, -75, 0, 1] * Matrix = []
