@@ -63,33 +63,12 @@ Gegeben sind zwei Transformations-Matrizen:
   </tbody>
 </table>
 
-<table>
-  <tbody>
-    <tr>
-      <td>m11: 0.49480470633087825</td>
-      <td>m12: 0.035525379559032344</td>
-      <td>m13: 0.0</td>
-      <td>m14: 0.0</td>
-    </tr>
-    <tr>
-      <td>m21: 0.4900452079490523</td>
-      <td>m22: 0.8877927723664853</td>
-      <td>m23: 0.0</td>
-      <td>m24: 0.0</td>
-    </tr>
-    <tr>
-      <td>m31: 0.0</td>
-      <td>m32: 0.0</td>
-      <td>m33: 1.0</td>
-      <td>m34: 0.0</td>
-    </tr>
-    <tr>
-      <td>m41: -26.516504294495547</td>
-      <td>m42: -185.61553006146875</td>
-      <td>m43: 0.0</td>
-      <td>m44: 1.0</td>
-    </tr>
-  </tbody>
-</table>
-
 Die Matrizen sollen nacheinander auf ein *UIView* der Größe 100x150 points angewendet werden. Das *UIView* befindet sich ursprünglich zentriert auf einem 428x926 points großen Bildschirm. Berechne den oberen linken Punkt des *UIViews* nach den Transformierungen in Bildschirmkoordinaten. Zeichne an der berechneten Stelle einen roten Punkt, um das Ergebnis zu verifizieren.
+
+## Ausführung
+
+Zunächst multiplizieren wir beide Matrizen. Als Erinnerung zur Matrizen-Multiplikation: Zunächst ist die Matrizen-Multiplikation **nicht** kommutativ, das heißt die Reihenfolge spielt eine Rolle. Um nun z.B. den Wert für die 2. Zeile, 3. Spalte zu berechnen, müssen alle Werte aus der 2. Zeile der linken Matrix mit den entsprechenden Werten der 3. Spalte der rechten Matrix multipliziert. Die ermittelten Produkte werden addiert und ergeben den gewünschten Wert:
+
+```
+Ergebnis.m23 = Links.m21 * Rechts.m13 + Links.m22 * Rechts.m23 + Links.m23 * Rechts.m33 + Links.m24 * Rechts.m43 
+```
