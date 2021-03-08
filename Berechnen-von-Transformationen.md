@@ -5,6 +5,26 @@
 <a><img src="images/six-transformations.png" width=300></a>
 
 Gegeben sind zwei Transformations-Matrizen:
+
+```swift
+class ViewController: UIViewController {
+    
+    var quad = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 150))
+    
+    let firstTransformation =
+        CATransform3DMakeScale(0.5, 0.75, 1) +
+        CATransform3DMakeRotation(.pi / 6, 0, 0, 1) +
+        CATransform3DMakeTranslation(100, 150, 0)
+    
+    let secondTransformation =
+        CATransform3DMakeTranslation(50, -250, 0) +
+        CATransform3DMakeScale(0.75, 1.5, 1) +
+        CATransform3DMakeRotation(-.pi / 4, 0, 0, 1)
+
+    ...
+}
+```
+
 <table>
   <tbody>
     <tr>
