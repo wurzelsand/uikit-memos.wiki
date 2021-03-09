@@ -1,1 +1,1 @@
-Hier fehlt noch was.
+<a><img src="images/coffee.jpg"></a>
