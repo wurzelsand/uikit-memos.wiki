@@ -47,8 +47,8 @@ class ViewController: UIViewController {
 
 Rotation um 30º ohne vorherige Skalierung eines der Achsen:
 
-<a><img src="images/skew-coordinates-1.svg" width=300></a>
+<a><img src="images/skew-coordinates-1.svg" width=500></a>
 
 Rotation um 30º mit vorheriger Skalierung der X-Achse um 50%:
 
-<a><img src="images/skew-coordinates-2.svg" width=300></a>
+<a><img src="images/skew-coordinates-2.svg" width=500></a>
