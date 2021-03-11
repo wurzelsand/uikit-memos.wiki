@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 240 240" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <rect id="white-background" serif:id="white background" x="0" y="0" width="240" height="240" style="fill:white;"/>
+    <g id="Old-Coordinates" serif:id="Old Coordinates" opacity="0.19">
+        <circle cx="120" cy="120" r="100" style="fill:none;stroke:black;stroke-width:1px;"/>
+        <g>
+            <path d="M199.924,70.43L206.619,70.03L202.922,75.627C203.472,73.578 201.973,70.98 199.924,70.43Z"/>
+            <path d="M120,120C120,120 185.19,82.393 202.462,72.429" style="fill:none;stroke:black;stroke-width:1px;"/>
+        </g>
+        <rect x="120" y="70.03" width="86.62" height="49.97" style="fill:none;stroke:black;stroke-width:1px;"/>
+        <g>
+            <path d="M70.548,40.216L70.151,33.519L75.747,37.219C73.698,36.669 71.099,38.167 70.548,40.216Z"/>
+            <path d="M120.089,120.158C120.089,120.158 82.506,54.954 72.548,37.678" style="fill:none;stroke:black;stroke-width:1px;"/>
+        </g>
+        <rect x="70.151" y="33.519" width="49.938" height="86.481" style="fill:none;stroke:black;stroke-width:1px;"/>
+    </g>
+    <text x="99.129px" y="18.108px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">100.0</text>
+    <path d="M100,20L130,20" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <g transform="matrix(1,0,0,1,-50.3858,9.21986)">
+        <text x="223.309px" y="125.224px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">100.0</text>
+        <text x="222.87px" y="133.486px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">(50.0)</text>
+    </g>
+    <path d="M170,109.969L170,139.969" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <path d="M123,6L120,0L117,6C118.5,4.5 121.5,4.5 123,6Z"/>
+    <path d="M120,4.8L120,240" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <path d="M234,117L240,120L234,123C235.5,121.5 235.5,118.5 234,117Z"/>
+    <path d="M0,120L235.2,120" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <ellipse cx="120" cy="120" rx="50" ry="100" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <rect x="120" y="70.03" width="43.3" height="49.97" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <rect x="95.089" y="33.4" width="25" height="86.6" style="fill:none;stroke:black;stroke-width:1px;"/>
+    <path d="M157.115,72.196L163.3,69.597L161.668,76.104C161.507,73.989 159.231,72.035 157.115,72.196Z" style="fill:rgb(255,0,0);"/>
+    <path d="M120.005,120.03C120.005,120.03 150.233,84.818 160.173,73.239" style="fill:none;stroke:rgb(255,0,0);stroke-width:1px;"/>
+    <path d="M94.032,39.994L95.266,33.4L99.801,38.343C97.946,37.314 95.062,38.139 94.032,39.994Z" style="fill:rgb(255,0,0);"/>
+    <path d="M120.089,120.158C120.089,120.158 101.723,55.967 96.586,38.015" style="fill:none;stroke:rgb(255,0,0);stroke-width:1px;"/>
+    <g transform="matrix(0.926374,-0.376605,0.376605,0.926374,-27.0172,2.24329)">
+        <text x="98.756px" y="166.789px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">30º(≈49º)</text>
+    </g>
+    <g transform="matrix(1,0,0,1,-50.2781,-0.654936)">
+        <text x="201.206px" y="127.251px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">86.6</text>
+        <text x="198.542px" y="135.513px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">(43.3)</text>
+    </g>
+    <text x="122.639px" y="68.115px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">50.0</text>
+    <path d="M109.952,62.947L103.414,61.445L108.538,57.116C107.434,58.927 108.141,61.843 109.952,62.947Z" style="fill:rgb(255,0,0);"/>
+    <path d="M120.089,59.118C116.052,59.118 112.029,59.52 108.079,60.314" style="fill:none;stroke:rgb(255,0,0);stroke-width:1px;"/>
+    <text x="122.962px" y="36.439px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">86.6</text>
+    <g transform="matrix(1,0,0,1,17.9486,-1.33053)">
+        <text x="67.994px" y="128.55px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">-50.0</text>
+        <text x="65.33px" y="136.811px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">(-25.0)</text>
+    </g>
+    <g transform="matrix(-0.150611,-0.988593,0.988593,-0.150611,-179.065,321.717)">
+        <text x="178.409px" y="329.221px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:8px;">30º(≈16º)</text>
+    </g>
+    <path d="M148.934,95.244L146.694,88.921L153.096,90.922C150.975,90.962 148.894,93.123 148.934,95.244Z" style="fill:rgb(255,0,0);"/>
+    <path d="M161,120C161,109.658 157.087,99.764 150.151,92.251" style="fill:none;stroke:rgb(255,0,0);stroke-width:1px;"/>
+</svg>
