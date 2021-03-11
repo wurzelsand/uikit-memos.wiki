@@ -52,3 +52,5 @@ Rotation um 30º ohne vorherige Skalierung eines der Achsen:
 Rotation um 30º mit vorheriger Skalierung der X-Achse um 50%:
 
 <a><img src="images/skew-coordinates-2.svg" width=500></a>
+
+Die Werte in Klammern geben die Maße in Bezug zum unskalierten Koordinatensystem wieder.
