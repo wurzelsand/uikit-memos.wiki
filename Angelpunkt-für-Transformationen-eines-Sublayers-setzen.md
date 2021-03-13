@@ -54,3 +54,6 @@ sublayer.position = CGPoint(x: rect.width / 2, y: rect.height / 2)
 2. Der Angelpunkt soll sich in der Mitte des *Layers* befinden (in Prozent).
 3. Die Position des Angelpunkts relativ zu seinem übergeordneten *Layer*: Die Mitte des *Views*.
 
+## Link
+
+[apple.com/archive/CoreAnimationBasics](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/CoreAnimationBasics/CoreAnimationBasics.html)
