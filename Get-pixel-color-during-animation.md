@@ -50,7 +50,7 @@ class ViewController: UIViewController {
 }
 
 extension CALayer {
-    /// get pixel color of layer or top most  sublayer
+    /// get pixel color of layer or its top most sublayer
     func getPixelColor(at point: CGPoint) -> UIColor {
         var pixel: [CUnsignedChar] = [0, 0, 0, 0]
         let colorSpace = CGColorSpaceCreateDeviceRGB()
