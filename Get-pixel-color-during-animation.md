@@ -2,4 +2,4 @@
 
 ## Aufgabe
 
-<a><img src="image/get-pixel-color.gif"></a>
+<a><img src="images/get-pixel-color.gif"></a>
