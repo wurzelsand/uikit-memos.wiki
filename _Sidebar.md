@@ -10,3 +10,4 @@
 * [Verketten von affinen Transformationen](Verketten-von-affinen-Transformationen)
 * [Berechnen von Transformationen](Berechnen-von-Transformationen)
 * [Schiefes Koordinatensystem nach Rotation](Schiefes-Koordinatensystem-nach-Rotation)
+* [Get pixel color during animation](Get-pixel-color-during-animation)
