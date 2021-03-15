@@ -4,7 +4,7 @@
 
 <a><img src="images/get-pixel-color.gif"></a>
 
-Erstelle auf einem blauen Hintergrund ein `UIView` in der Form eines roten Rechtecks und lasse es rotieren. Wenn eine Stelle auf dem Bildschirm berührt wird, sollen die RGBA-Komponenten des Pixels ausgegeben werden. Wird also das rote Rechteck getroffen, soll `1 0 0 1` ausgegeben werden.
+Erstelle auf einem blauen Hintergrund ein `UIView` in der Form eines roten Rechtecks und lasse es rotieren. Wenn eine Stelle auf dem Bildschirm berührt wird, sollen die RGBA-Komponenten des entsprechenden Pixels ausgegeben werden. Wird also das rote Rechteck getroffen, soll `1 0 0 1` ausgegeben werden.
 
 ## Ausführung
 
@@ -75,3 +75,7 @@ extension CALayer {
     }
 }
 ```
+
+## Anmerkungen
+
+Die `getPixelColor`-Extension wurde für `CALayer` angefertigt, nicht für ein `UIView` oder `UIImageView`. Das hat den Vorteil, dass wir auch Animationen über ein *Presentation*-Layer behandeln können.
