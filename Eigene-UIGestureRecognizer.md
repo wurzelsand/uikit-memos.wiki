@@ -75,10 +75,6 @@ class WheelView: UIView {
 
 class MyTapGestureRecognizer: UIGestureRecognizer {
     
-    override init(target: Any?, action: Selector?) {
-        super.init(target: target, action: action)
-    }
-    
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
         super.touchesBegan(touches, with: event)
         state = .began
