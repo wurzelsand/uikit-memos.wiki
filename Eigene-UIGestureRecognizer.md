@@ -96,5 +96,5 @@ class MyTapGestureRecognizer: UIGestureRecognizer {
 
 ## Anmerkungen:
 
-* Sobald im `UIGestureRecognizer` die Eigenschaft `state` auf `.began` gesetzt wird - und erst dann - ändert sich `state` selbstständig bei *Touch-Events*. So wird bei einer Bewegung z.B. `state` auf `.changed` gesetzt, auch wenn wir die Methode `touchesMoved` nicht überschrieben haben und daher `state` nicht explizit gesetzt haben.
+* Sobald im `UIGestureRecognizer` die Eigenschaft `state` auf `.began` gesetzt wird - und erst dann - ändert sich `state` selbstständig bei *Touch-Events*. So wird bei einer Bewegung z.B. `state` auf `.changed` gesetzt, auch wenn wir die Methode `touchesMoved` nicht überschrieben und daher `state` nicht explizit gesetzt haben.
 
