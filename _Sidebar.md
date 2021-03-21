@@ -12,3 +12,4 @@
 * [Schiefes Koordinatensystem nach Rotation](Schiefes-Koordinatensystem-nach-Rotation)
 * [Get pixel color during animation](Get-pixel-color-during-animation)
 * [Eigene UIGestureRecognizer](Eigene-UIGestureRecognizer)
+* [Drehe Rechteck und kontrolliere Animation mit Slider](Drehe-Rechteck-und-kontrolliere-Animation-mit-Slider)
