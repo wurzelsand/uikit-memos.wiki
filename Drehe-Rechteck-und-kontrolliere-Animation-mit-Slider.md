@@ -108,4 +108,4 @@ extension UIViewPropertyAnimator {
 ## Anmerkungen
 
 * Statt `CATransform3DRotate` hätte ich auch `CGAffineTransformation(rotationAngle:)` wählen können.
-* `CATransform3DRotate` rotiert bei positiven Winkeln bis einschließlich 𝞹 im Uhrzeigersinn, bei negativen Winkeln die größer als -𝞹 sind entgegen den Uhrzeigersinn. -𝞹 ergibt eine Rotation **im** Uhrzeigersinn um 𝞹. Der kleinste Winkel der eine Rotation entgegen den Uhrzeigersinn ergibt ist etwa ein Hunderttausendstel größer als 𝞹.
+* `CATransform3DRotate` ergibt bei positiven Winkeln bis einschließlich 𝞹 eine Rotation im Uhrzeigersinn, bei negativen Winkeln die größer als -𝞹 sind eine Rotation entgegen dem Uhrzeigersinn. Der kleinste Winkel der eine Rotation entgegen dem Uhrzeigersinn ergibt muss also um einen bestimmten Betrag (≈0.00001?) größer sein als -𝞹.
