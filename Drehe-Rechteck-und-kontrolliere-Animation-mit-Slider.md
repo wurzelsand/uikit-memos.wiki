@@ -10,7 +10,7 @@ Das Rechteck soll bei 15º Neigung starten und fast eine komplette Drehung im Uh
 
 * `UIViewPropertyAnimator` um die Animation zu steuern.
 * `NSLayoutConstraints` um das Rechteck zu zentrieren.
-* `CADisplayLink` um den Slider mit der Bildwiederholfrequenz zu aktualisieren und so mit der Animation zu synchronisieren.
+* `CADisplayLink` um den Slider bei jedem Bildaufbau zu aktualisieren und so mit der Animation zu synchronisieren.
 
 ## Ausführung
 
