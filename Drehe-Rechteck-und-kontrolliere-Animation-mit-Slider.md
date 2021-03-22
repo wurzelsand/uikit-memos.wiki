@@ -4,7 +4,7 @@
 
 <a><img src="images/animation-with-slider.gif"></a>
 
-Das Rechteck soll bei 15º Neigung starten und fast eine komplette Drehung im Uhrzeigersinn machen (345º). Beim Berühren soll die Animation starten. Dabei bewegt sich ein Slider mit. Mit diesem Slider lässt sich über die gesamte Animation scrollen.
+Das Rechteck soll bei 15º Neigung starten und fast eine komplette Drehung im Uhrzeigersinn machen (345º). Beim Berühren soll die Animation starten. Dabei bewegt sich ein Slider mit. Mit diesem Slider lässt sich durch die gesamte Animation scrollen.
 
 ## Themen
 
