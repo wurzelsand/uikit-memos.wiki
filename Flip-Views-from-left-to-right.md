@@ -157,7 +157,48 @@ func yRotationAnimation(into rotationView: UIView,
 
 ## Version 2
 
-Ich finde die verschachtelten `CATransaction.begin`-`CATransaction.commit`-Blöcke nicht besonders schön. Je mehr Animationen zu einer einer einzelnen zusammengesetzt werden, desto fehleranfälliger wird es. Die folgende Version ist zwar länger, lässt sich aber besser erweitern.
+Einfacher wird es, wenn man `UIViewPropertyAnimator` verwendet:
+
+```swift
+func flipTransition(from fromView: UIView,
+                    to toView: UIView,
+                    duration: TimeInterval,
+                    completion: (() -> Void)? = nil) {
+    
+    guard let superview = fromView.superview else { return }
+
+    fromView.layer.transform.m34 = -1 / 400
+    toView.layer.transform.m34 = -1 / 400
+    toView.layer.transform = CATransform3DRotate(toView.layer.transform, -.pi / 2, 0, 1, 0)
+    
+    let animatorFrom = UIViewPropertyAnimator(duration: duration / 2, curve: .easeIn) {
+        fromView.layer.transform = CATransform3DRotate(fromView.layer.transform, .pi / 2, 0, 1, 0)
+    }
+    
+    let animatorTo = UIViewPropertyAnimator(duration: duration / 2, curve: .easeOut) {
+        toView.layer.transform = CATransform3DRotate(toView.layer.transform, .pi / 2, 0, 1, 0)
+    }
+    
+    animatorFrom.addCompletion { _ in
+        superview.addSubview(toView)
+        fromView.removeFromSuperview()
+        fromView.layer.transform = CATransform3DIdentity
+        
+        animatorTo.startAnimation()
+    }
+
+    animatorTo.addCompletion { _ in
+        toView.layer.transform = CATransform3DIdentity
+        completion?()
+    }
+    
+    animatorFrom.startAnimation()
+}
+```
+
+## Alte Version 2
+
+Da ich `CATransaction.begin`-`CATransaction.commit`-Blöcke aus der 1. Version nicht besonders schön fand, hatte ich eine Version probiert, die zwar länger, aber besser zu erweitern war:
 
 ```swift
 import UIKit
