@@ -147,6 +147,8 @@ func yRotationAnimation(into rotationView: UIView,
 
 * `var locked` soll verhindern, dass die Animation während ihrer Ausführung erneut aufgerufen wird.
 
+* `CABasicAnimation` erstellt, im Gegensatz zu `UIView.animate { ... }`, die Animation in einem neuen Layer. Standardmäßig verschwindet dieses Layer nach der Animation wieder und das animierte View erscheint wieder in seinem unveränderten Zustand.
+
 * `func yRotationAnimation` erzeugt nicht nur eine Animation sondern setzt auch gleich die Transformation des dazugehörigen Views auf den Anfangswert. Sonst würde beim `addSubview` kurz das untransformierte View angezeigt, bevor dessen Animation beginnt.
 
 * `.fillMode = .forwards` und `.isRemovedOnCompletion = false` verfolgen ein gemeinsames Ziel: Zu verhindern, dass am Ende der Animation kurz das View in seinem Zustand vor der Animation angezeigt wird.
