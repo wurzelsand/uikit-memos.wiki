@@ -4,6 +4,10 @@
 
 <img src="images/button-from-image.gif" width=300>
 
+## Themen
+
+* `CAKeyframeAnimation` um genau festzulegen, zu welchen Zeitpunkten die Animation bestimmte Werte hat, hier der Scale-Faktor.
+
 ## Ausführung
 
 ### Version 1
