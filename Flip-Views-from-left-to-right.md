@@ -66,7 +66,6 @@ func flip(to toView: UIView) {
                    completion: { self.currentView = toView })
 }
 
-var locked = false
 func flipTransition(from fromView: UIView,
                     to toView: UIView,
                     duration: TimeInterval,
@@ -145,7 +144,7 @@ func yRotationAnimation(into rotationView: UIView,
 
 ## Diskussion
 
-* `var locked` soll verhindern, dass die Animation während ihrer Ausführung erneut aufgerufen wird.
+* `var locked` soll verhindern, dass die Animation während ihrer Ausführung erneut aufgerufen wird. Eigentlich hätte wohl auch `guard let superview = fromView.superview else { return }` gereicht.
 
 * `CABasicAnimation` erstellt die Animation in einem neuen Layer. Standardmäßig verschwindet dieses Layer nach der Animation wieder und das animierte View erscheint wieder in seinem unveränderten, ursprünglichen Zustand. Auch `UIView.animate { ... }` präsentiert die Animation im `CALayer` des `UIViews`. Nach der Animation erscheint dabei aber das `UIView` in dem veränderten, neuen Zustand.
 
