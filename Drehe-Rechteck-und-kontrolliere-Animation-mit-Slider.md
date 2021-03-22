@@ -20,10 +20,7 @@ import UIKit
 class ViewController: UIViewController {
     let slider = UISlider()
     var displayLink: CADisplayLink?
-    let animator =
-        UIViewPropertyAnimator(
-            duration: 2,
-            timingParameters: UICubicTimingParameters(animationCurve: .easeInOut))
+    let animator = UIViewPropertyAnimator(duration: 2, curve: .easeInOut))
 
     override func viewDidLoad() {
         super.viewDidLoad()
