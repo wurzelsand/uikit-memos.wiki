@@ -20,7 +20,7 @@ import UIKit
 class ViewController: UIViewController {
     let slider = UISlider()
     var displayLink: CADisplayLink?
-    let animator = UIViewPropertyAnimator(duration: 2, curve: .easeInOut))
+    let animator = UIViewPropertyAnimator(duration: 2, curve: .easeInOut)
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,7 +47,9 @@ class ViewController: UIViewController {
         )
         slider.addTarget(self, action: #selector(sliderChanged(_:)), for: .valueChanged)
         
-        animator.addRotationAnimation(view: redBox, by: (2 - 1 / 12) * .pi)
+        animator.addAnimations {
+            redBox.rotate(by: (2 - 1 / 12) * .pi)
+        }
         animator.pausesOnCompletion = true
     }
     
@@ -71,39 +73,33 @@ class ViewController: UIViewController {
     }
 }
 
-extension UIViewPropertyAnimator {
-    
-    func addRotationAnimation(view: UIView, by angle: CGFloat) {
-        let smallAngle: CGFloat = 1 // arbitrary small value to be added to -pi
-        
-        let times = Int(abs(angle) / .pi)
+public extension UIView {
+    /**
+     - Parameter by: Positive values for clockwise rotation, negative values for contra clockwise rotation.
+                     Multiple full rotations are possible bei choosing angles > 2π.
+     */
+    func rotate(by angle: CGFloat) {
+        let smallAngle: CGFloat = 0.001 // arbitrary small value to be added to -pi
+        let times = Int((abs(angle) / .pi))
         var remainder = angle.truncatingRemainder(dividingBy: .pi)
-
+        
         if angle >= 0 {
             for _ in 0..<times {
-                addAnimations {
-                    view.layer.transform =
-                        CATransform3DRotate(view.layer.transform, .pi, 0, 0, 1)
-                }
+                transform = transform.rotated(by: .pi)
             }
         } else {
             for _ in 0..<times {
-                addAnimations {
-                    view.layer.transform =
-                        CATransform3DRotate(view.layer.transform, -.pi + smallAngle, 0, 0, 1)
-                    remainder -= smallAngle
-                }
+                transform = transform.rotated(by: -.pi + smallAngle)
+                remainder -= smallAngle
             }
         }
-        addAnimations {
-            view.layer.transform = CATransform3DRotate(view.layer.transform, remainder, 0, 0, 1)
-        }
+        transform = transform.rotated(by: remainder)
     }
 }
 ```
 
 ## Anmerkungen
 
-* Statt `CATransform3DRotate` hätte ich auch `CGAffineTransformation(rotationAngle:)` wählen können.
-* `CATransform3DRotate` ergibt bei positiven Winkeln bis einschließlich 𝞹 eine Rotation im Uhrzeigersinn, bei negativen Winkeln die größer als -𝞹 sind eine Rotation entgegen dem Uhrzeigersinn. Der kleinste Winkel der eine Rotation entgegen dem Uhrzeigersinn ergibt muss also um einen bestimmten Betrag (≈0.00001?) größer sein als -𝞹.
+* Statt `CGAffineTransformation(rotationAngle:)` hätte ich auch `CATransform3DRotate` wählen können.
+* `CGAffineTransformation` ergibt bei positiven Winkeln bis einschließlich 𝞹 eine Rotation im Uhrzeigersinn, bei negativen Winkeln die größer als -𝞹 sind eine Rotation entgegen dem Uhrzeigersinn. Der kleinste Winkel der eine Rotation entgegen dem Uhrzeigersinn ergibt muss also um einen bestimmten Betrag (≈0.00001?) größer sein als -𝞹.
 * Ich beobachte, dass sich der Slider beim Abspielen der Animation gleichmäßig schnell bewegt, während sich gleichzeitig die Rotation des Rechtecks durch die *easeInOut*-Curve beschleunigt und wieder verlangsamt. Steuer ich hingegen die Rotation durch eine gleichmäßige Bewegung des Sliders, ist auch die Rotation völlig gleichförmig. Außerdem springt der Slider vor oder zurück, nachdem ich den Slider bewegt habe und anschließend die Animation fortsetze. Es macht also einen Unterschied, ob ich `fractionComplete` lese oder setze. Beim Lesen ergibt `fractionComplete` wieviel Prozent der Zeit vergangen ist, während ich beim Setzen festlege, wieviel Prozent des Zielwertes (Position, Rotationswinkel, Alpha-Wert etc.) erreicht ist.
