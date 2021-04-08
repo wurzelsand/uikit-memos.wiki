@@ -79,19 +79,11 @@ public extension UIView {
                      Multiple full rotations are possible bei choosing angles > 2π.
      */
     func rotate(by angle: CGFloat) {
-        let smallAngle: CGFloat = 0.001 // arbitrary small value to be added to -pi
-        let times = Int((abs(angle) / .pi))
-        var remainder = angle.truncatingRemainder(dividingBy: .pi)
-        
-        if angle >= 0 {
-            for _ in 0..<times {
-                transform = transform.rotated(by: .pi)
-            }
-        } else {
-            for _ in 0..<times {
-                transform = transform.rotated(by: -.pi + smallAngle)
-                remainder -= smallAngle
-            }
+        let fraction: CGFloat = 3 / 4 * .pi
+        let times = Int((abs(angle) / fraction))
+        let remainder = angle.truncatingRemainder(dividingBy: fraction)
+        for _ in 0..<times {
+            transform = transform.rotated(by: angle >= 0 ? fraction : -fraction)
         }
         transform = transform.rotated(by: remainder)
     }
