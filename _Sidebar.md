@@ -13,3 +13,4 @@
 * [Get pixel color during animation](Get-pixel-color-during-animation)
 * [Eigene UIGestureRecognizer](Eigene-UIGestureRecognizer)
 * [Drehe Rechteck und kontrolliere Animation mit Slider](Drehe-Rechteck-und-kontrolliere-Animation-mit-Slider)
+* [Zwölf Kreise einer Uhr](Zwölf-Kreise-einer-Uhr)
