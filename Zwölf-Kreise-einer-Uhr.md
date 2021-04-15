@@ -73,7 +73,10 @@ class TwelveCirclesUIView: UIView {
     }
     
     func drawCircle(center: CGPoint, radius: CGFloat, context: CGContext) {
-        let circleBounds = CGRect(x: center.x - radius, y: center.y - radius, width: 2 * radius, height: 2 * radius)
+        let circleBounds = CGRect(x: center.x - radius,
+                                  y: center.y - radius,
+                                  width: 2 * radius,
+                                  height: 2 * radius)
         context.fillEllipse(in: circleBounds)
     }
 }
