@@ -1,3 +1,3 @@
 # Button anpassen
 
-<a><img src="images/button-rounded.gif"></a>
+<a><img src="images/rounded-button.gif"></a>
