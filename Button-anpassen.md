@@ -19,8 +19,7 @@ class RoundedTextButton: UIButton {
         self.backgroundColor = backgroundColor
         self.layer.cornerRadius = 0.5 * self.bounds.size.height
         self.clipsToBounds = true
-        let image = createImage(string: string, font: font, foregroundColor: foregroundColor)
-        self.setImage(image, for: .normal)
+
         self.setAttributedTitle(
             NSAttributedString(
                 string: string,
@@ -89,3 +88,26 @@ class ViewController: UIViewController {
     }
 }
 ```
+
+## Anmerkungen
+
+In Wirklichkeit habe ich nicht
+
+```swift
+self.setAttributedTitle(
+    NSAttributedString(
+        string: string,
+        attributes: [
+            NSAttributedString.Key.font: font,
+            NSAttributedString.Key.foregroundColor: foregroundColor]),
+    for: .normal)
+```
+
+verwendet, sondern [createImage]()
+
+```swift
+let image = createImage(string: string, font: font, foregroundColor: foregroundColor)
+self.setImage(image, for: .normal)
+```
+
+So ist der Text besser vertikal zentriert.
