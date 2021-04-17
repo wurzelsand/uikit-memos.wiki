@@ -103,7 +103,7 @@ self.setAttributedTitle(
     for: .normal)
 ```
 
-verwendet, sondern [createImage]()
+verwendet, sondern [createImage](https://github.com/wurzelsand/uikit-memos/wiki/String-als-Bild-ohne-R%C3%A4nder)
 
 ```swift
 let image = createImage(string: string, font: font, foregroundColor: foregroundColor)
