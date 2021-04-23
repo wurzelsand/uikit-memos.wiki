@@ -103,6 +103,14 @@ self.setAttributedTitle(
     for: .normal)
 ```
 
+oder
+
+```swift
+self.setTitle(string, for: .normal)
+self.titleLabel?.font = font
+self.titleLabel?.textColor = foregroundColor
+```
+
 verwendet, sondern [createImage](https://github.com/wurzelsand/uikit-memos/wiki/String-als-Bild-ohne-R%C3%A4nder)
 
 ```swift
