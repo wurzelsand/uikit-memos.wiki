@@ -118,4 +118,4 @@ let image = createImage(string: string, font: font, foregroundColor: foregroundC
 self.setImage(image, for: .normal)
 ```
 
-So ist der Text besser vertikal zentriert.
+Dann ist der Text exakt so zentriert, dass der Mittelpunkt des Text-Rechtecks mit dem Mittelpunkt des Views zusammenfällt. 
