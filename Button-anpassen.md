@@ -17,7 +17,7 @@ class RoundedTextButton: UIButton {
     init(frame: CGRect, string: String, font: UIFont, backgroundColor: UIColor, foregroundColor: UIColor) {
         super.init(frame: frame)
         self.backgroundColor = backgroundColor
-        self.layer.cornerRadius = 0.5 * self.bounds.size.height
+        self.layer.cornerRadius = self.bounds.height / 2
         self.clipsToBounds = true
 
         self.setAttributedTitle(
@@ -64,11 +64,10 @@ class RoundedTextButton: UIButton {
 import UIKit
 
 class ViewController: UIViewController {
-    var button: UIButton!
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        button = RoundedTextButton(
+        let button = RoundedTextButton(
             frame: CGRect(x: 0, y: 0, width: 300, height: 100),
             string: "Button",
             font: UIFont(name: "ChalkboardSE-Bold", size: 70)!,
@@ -79,11 +78,11 @@ class ViewController: UIViewController {
         button.addTarget(self, action: #selector(buttonTouched), for: .touchUpInside)
     }
     
-    @objc func buttonTouched() {
-        if button.backgroundColor == .green {
-            button.backgroundColor = .yellow
+    @objc func buttonTouched(sender: RoundedTextButton) {
+        if sender.backgroundColor == .green {
+            sender.backgroundColor = .yellow
         } else {
-            button.backgroundColor = .green
+            sender.backgroundColor = .green
         }
     }
 }
