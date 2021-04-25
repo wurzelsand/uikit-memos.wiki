@@ -181,10 +181,13 @@ class RoundedTextButton: UIControl {
             string: title, font: font, foregroundColor: foregroundColor)
         {
             let imageRect = CGRect(origin: .zero, size: image.size)
-            imageLayer.bounds = imageRect
             imageLayer.anchorPoint = CGPoint(x: 0.5, y: 0.5 )
             imageLayer.position = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
+            CATransaction.begin()
+            CATransaction.setDisableActions(true) // *
+            imageLayer.bounds = imageRect
             imageLayer.contents = image.cgImage
+            CATransaction.commit()
         }
     }
     
@@ -348,3 +351,7 @@ private struct TextMeasurings {
     }
 }
 ```
+
+## Anmerkungen
+
+* `CATransaction.setDisableActions(true)` deaktiviert Animationen. Ansonsten würden Änderungen des Titels animiert werden.
