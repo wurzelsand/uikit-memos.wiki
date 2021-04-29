@@ -117,6 +117,7 @@ class SwipingController: UICollectionViewController, UICollectionViewDelegateFlo
     
     override func viewWillTransition(to size: CGSize,
                                      with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
         collectionViewLayout.invalidateLayout()
     }
 }
