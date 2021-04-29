@@ -24,6 +24,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?)
     -> Bool {
+        if #available(iOS 13, *) {
+            return true
+        }
         window = UIWindow()
         window?.makeKeyAndVisible()
         let viewController = ViewController()
