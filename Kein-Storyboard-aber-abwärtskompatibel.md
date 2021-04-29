@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-Ich verzichte auf Storyboard, möchte aber, dass sowohl die neueren Szenen unterstützt werden als auch ältere Versionen ohne Szenen.
+Ich verzichte auf das *Storyboard*, möchte aber, dass sowohl die neueren Szenen unterstützt werden als auch ältere Versionen ohne Szenen.
 
 ## Ausführung
 
@@ -55,7 +55,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+    func scene(_ scene: UIScene,
+               willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions)
+    {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
         let viewController = ViewController()
