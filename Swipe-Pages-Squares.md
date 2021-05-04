@@ -10,7 +10,7 @@ Auf jeder Seite soll oben ein möglichst großes Quadrat in den Farben Rot, Gelb
 
 ## Ausführung
 
-Zunächst entferne ich das Storyboard.
+* Zunächst entferne ich das Storyboard.
 
 **AppDelegate.swift**:
 
