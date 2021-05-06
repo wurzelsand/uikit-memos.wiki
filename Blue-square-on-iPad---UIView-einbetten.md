@@ -9,7 +9,7 @@ Ich möchte ein `UIView` namens `contentView` hinzufügen, das einfach so groß 
 ### Themen
 
 * Constraints mit einigen Extensions.
-* `addGestureRecognizer` und Weiterleitung des Ereignisses an den `ViewController`.
+* `addGestureRecognizer` und Weiterleitung von Ereignissen an den `ViewController`.
 * Ableitung eines `UIViews`
 
 
