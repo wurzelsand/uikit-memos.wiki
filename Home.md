@@ -1,5 +1,6 @@
 # Memos just for me
 
+* [Kein Storyboard aber abwärtskompatibel](Kein-Storyboard-aber-abwärtskompatibel)
 * [Button anpassen](Button-anpassen)
 * [Ein Image soll sich wie ein Button verhalten](Ein-ImageView-soll-sich-wie-ein-Button-verhalten)
 * [Flip Views from left to right](Flip-Views-from-left-to-right)
@@ -8,6 +9,7 @@
 * [Sprite Atlas](Sprite-Atlas)
 * [String als Bild ohne Ränder](String-als-Bild-ohne-Ränder)
 * [Swipe Pages](Swipe-Pages)
+* [Swipe Pages Squares](Swipe-Pages-Squares)
 * [UIBezierPath und CIFilter](UIBezierPath-und-CIFilter)
 * [Angelpunkt für Transformationen eines Sublayers setzen](Angelpunkt-für-Transformationen-eines-Sublayers-setzen)
 * [Verketten von affinen Transformationen](Verketten-von-affinen-Transformationen)
