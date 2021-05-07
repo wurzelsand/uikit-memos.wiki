@@ -249,12 +249,12 @@ class GameCell: UICollectionViewCell {
 
 ```swift
 class SquareView: UIView {
-    let view = UIView()
+    let square = UIView()
     var index: Int?
     var tapped: ((SquareView) -> Void)?
     var color: UIColor? {
         didSet {
-            view.backgroundColor = color
+            square.backgroundColor = color
         }
     }
     var widthConstraint: NSLayoutConstraint
@@ -265,17 +265,17 @@ class SquareView: UIView {
         heightConstraint = NSLayoutConstraint()
         super.init(frame: .zero)
         backgroundColor = .clear
-        addSubview(view)
-        widthConstraint = view.widthAnchor.constraint(equalToConstant: .zero)
-        heightConstraint = view.heightAnchor.constraint(equalToConstant: .zero)
-        view.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(square)
+        widthConstraint = square.widthAnchor.constraint(equalToConstant: .zero)
+        heightConstraint = square.heightAnchor.constraint(equalToConstant: .zero)
+        square.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            view.topAnchor.constraint(equalTo: topAnchor),
-            view.leftAnchor.constraint(equalTo: leftAnchor),
+            square.topAnchor.constraint(equalTo: topAnchor),
+            square.leftAnchor.constraint(equalTo: leftAnchor),
             heightConstraint,
             widthConstraint
         ])
-        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
+        square.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
     }
     
     required init?(coder: NSCoder) {
