@@ -75,36 +75,53 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 }
 ```
 
-**AnchorIdentifier**:
+**ConstraintsHelper.swift**:
 
 ```swift
-enum AnchorIdentifier {
-    case widthAnchor
-    case heightAnchor
-    case topAnchor
-    case bottomAnchor
-    case leftAnchor
-    case rightAnchor
-    case centerXAnchor
-    case centerYAnchor
+extension UIView {
+    func constrainEqual(to: AnyObject,
+                        _ attribute: NSLayoutConstraint.Attribute,
+                        multiplier: CGFloat = 1,
+                        constant: CGFloat = .zero) {
+        NSLayoutConstraint.activate([
+            NSLayoutConstraint(item: self,
+                               attribute: attribute,
+                               relatedBy: .equal,
+                               toItem: to,
+                               attribute: attribute,
+                               multiplier: multiplier,
+                               constant: constant)
+        ])
+    }
+    
+    func constrainEdges(to view: AnyObject) {
+        constrainEqual(to: view, .top)
+        constrainEqual(to: view, .bottom)
+        constrainEqual(to: view, .left)
+        constrainEqual(to: view, .right)
+    }
 }
 ```
 
-**PageSettings.swift**:
+**GameSettings.swift**:
 
 ```swift
-import UIKit
-
 /**
  Every page (=GameCell) should store its state, to make reconstruction possible.
  */
-struct PageSettings {
-    var squareColor: UIColor
-    // ...
+struct GameSettings {
     
-    init(squareColor: UIColor = .clear) {
-        self.squareColor = squareColor
-        // ...
+    struct Square {
+        var color: UIColor
+        let tapped: ((SquareView) -> Void)
+    }
+    
+    let index: Int
+    var square: Square
+    
+    init(_ index: Int, square: Square) {
+        self.index = index
+        self.square = square
     }
 }
 ```
@@ -112,15 +129,24 @@ struct PageSettings {
 **SwipingViewController.swift**:
 
 ```swift
-import UIKit
-
 class SwipingViewController: UICollectionViewController,
                              UICollectionViewDelegateFlowLayout {
 
-    var allSettings: [PageSettings] = [.init(squareColor: .red),
-                                       .init(squareColor: .green),
-                                       .init(squareColor: .blue)]
-
+    var gameSettings: [GameSettings] = []
+    
+    override init(collectionViewLayout layout: UICollectionViewLayout) {
+        super.init(collectionViewLayout: layout)
+        gameSettings = [
+            .init(0, square: .init(color: .red, tapped: squareTapped(squareView:))),
+            .init(1, square: .init(color: .green, tapped: squareTapped(squareView:))),
+            .init(2, square: .init(color: .blue, tapped: squareTapped(squareView:)))
+        ]
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         guard let collectionView = collectionView else { return }
@@ -135,9 +161,7 @@ class SwipingViewController: UICollectionViewController,
                 withReuseIdentifier: "game", for: indexPath) as? GameCell else {
             fatalError()
         }
-        gameCell.settings = allSettings[indexPath.item]
-        gameCell.index = indexPath.item
-        gameCell.swipingViewController = self
+        gameCell.settings = gameSettings[indexPath.item]
         return gameCell
     }
     
@@ -153,7 +177,7 @@ class SwipingViewController: UICollectionViewController,
     
     override func collectionView(_ collectionView: UICollectionView,
                                  numberOfItemsInSection section: Int) -> Int {
-        return allSettings.count
+        return gameSettings.count
     }
     
     func collectionView(_ collectionView: UICollectionView,
@@ -173,19 +197,17 @@ class SwipingViewController: UICollectionViewController,
         coordinator.animate(alongsideTransition: nil) { _ in
                 self.collectionView.scrollToItem(at: indexPath,
                                                  at: .centeredHorizontally, // any desired
-                                                 animated: false)
+                                                 animated: true)
         }
     }
     
     /// Swap color of tapped cell with color of its succeeding cell
-    func squareTapped(cell: GameCell) {
-        guard let initialColor = cell.settings?.squareColor,
-              let indexOfCurrentCell = cell.index else {
-            return
-        }
-        let indexOfNextCell = (indexOfCurrentCell + 1) % allSettings.count
-        allSettings[indexOfCurrentCell].squareColor = allSettings[indexOfNextCell].squareColor
-        allSettings[indexOfNextCell].squareColor = initialColor
+    func squareTapped(squareView: SquareView) {
+        guard let index = squareView.index else { return }
+        let currentColor = gameSettings[index].square.color
+        let indexOfNextCell = (index + 1) % gameSettings.count
+        gameSettings[index].square.color = gameSettings[indexOfNextCell].square.color
+        gameSettings[indexOfNextCell].square.color = currentColor
         collectionView.reloadData()
     }
 }
@@ -194,53 +216,31 @@ class SwipingViewController: UICollectionViewController,
 **GameCell.swift**:
 
 ```swift
-import UIKit
-
 class GameCell: UICollectionViewCell {
-    var settings: PageSettings?
-    var index: Int?
-    var swipingViewController: SwipingViewController?
+    var settings: GameSettings? {
+        didSet {
+            guard let settings = settings else { return }
+            
+            squareView.index = settings.index
+            squareView.color = settings.square.color
+            squareView.tapped = settings.square.tapped
+        }
+    }
     
-    private lazy var square: Square = Square(superView: contentView)
-    
+    private var squareView: SquareView
+        
     override init(frame: CGRect) {
+        self.squareView = SquareView()
         super.init(frame: frame)
-        square.view.addGestureRecognizer(
-            UITapGestureRecognizer(target: self, action: #selector(tapped(tapGesture:))))
         contentView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            contentView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
-            contentView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor),
-            contentView.leftAnchor.constraint(equalTo: safeAreaLayoutGuide.leftAnchor),
-            contentView.rightAnchor.constraint(equalTo: safeAreaLayoutGuide.rightAnchor)
-        ])
+        contentView.constrainEdges(to: safeAreaLayoutGuide)
+        contentView.addSubview(squareView)
+        squareView.translatesAutoresizingMaskIntoConstraints = false
+        squareView.constrainEdges(to: contentView)
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-    
-    @objc func tapped(tapGesture: UITapGestureRecognizer) {
-        swipingViewController?.squareTapped(cell: self)
-    }
-    
-    func update() {
-        if let settings = settings {
-            square.update(backgroundColor: settings.squareColor)
-        }
-    }
-    
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        update()
-    }
-    
-    func setConstraintsOfContentView() {
-        contentView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            contentView.topAnchor.constraint(equalTo: topAnchor),
-            contentView.leftAnchor.constraint(equalTo: leftAnchor),
-        ])
     }
 }
 ```
@@ -248,41 +248,55 @@ class GameCell: UICollectionViewCell {
 **Square.swift**:
 
 ```swift
-import UIKit
-
-class Square {
+class SquareView: UIView {
     let view = UIView()
-    let superview: UIView
-    private var constraints: [AnchorIdentifier: NSLayoutConstraint] = [:]
-    
-    init(superView: UIView) {
-        self.superview = superView
-        superView.addSubview(view)
-        initialConstraints()
-    }
-    
-    private func initialConstraints() {
-        view.translatesAutoresizingMaskIntoConstraints = false
-        constraints[.leftAnchor] = view.leftAnchor.constraint(
-            equalTo: superview.leftAnchor)
-        constraints[.topAnchor] = view.topAnchor.constraint(
-            equalTo: superview.topAnchor)
-        constraints[.widthAnchor] = view.widthAnchor.constraint(equalToConstant: .zero)
-        constraints[.heightAnchor] = view.heightAnchor.constraint(equalToConstant: .zero)
-        NSLayoutConstraint.activate(Array(constraints.values))
-    }
-    
-    func update(backgroundColor: UIColor) {
-        view.backgroundColor = backgroundColor
-        
-        let shortSide: CGFloat
-        if superview.bounds.width < superview.bounds.height {
-            shortSide = superview.bounds.width
-        } else {
-            shortSide = superview.bounds.height
+    var index: Int?
+    var tapped: ((SquareView) -> Void)?
+    var color: UIColor? {
+        didSet {
+            view.backgroundColor = color
         }
-        constraints[.widthAnchor]?.constant = shortSide
-        constraints[.heightAnchor]?.constant = shortSide
+    }
+    var widthConstraint: NSLayoutConstraint
+    var heightConstraint: NSLayoutConstraint
+    
+    init() {
+        widthConstraint = NSLayoutConstraint()
+        heightConstraint = NSLayoutConstraint()
+        super.init(frame: .zero)
+        backgroundColor = .clear
+        addSubview(view)
+        widthConstraint = view.widthAnchor.constraint(equalToConstant: .zero)
+        heightConstraint = view.heightAnchor.constraint(equalToConstant: .zero)
+        view.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            view.topAnchor.constraint(equalTo: topAnchor),
+            view.leftAnchor.constraint(equalTo: leftAnchor),
+            heightConstraint,
+            widthConstraint
+        ])
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        
+        let length: CGFloat
+        if bounds.width < bounds.height {
+            length = bounds.width
+        } else {
+            length = bounds.height
+        }
+        widthConstraint.constant = length
+        heightConstraint.constant = length
+    }
+    
+    @objc func tapped(gesture: UITapGestureRecognizer) {
+        self.tapped?(self)
     }
 }
 ```
