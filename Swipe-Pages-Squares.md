@@ -113,14 +113,12 @@ struct GameSettings {
     
     struct Square {
         var color: UIColor
-        let tapped: ((SquareView) -> Void)
+        let tapped: ((Int) -> Void)
     }
     
-    let index: Int
     var square: Square
     
-    init(_ index: Int, square: Square) {
-        self.index = index
+    init(square: Square) {
         self.square = square
     }
 }
@@ -137,9 +135,9 @@ class SwipingViewController: UICollectionViewController,
     override init(collectionViewLayout layout: UICollectionViewLayout) {
         super.init(collectionViewLayout: layout)
         gameSettings = [
-            .init(0, square: .init(color: .red, tapped: squareTapped(squareView:))),
-            .init(1, square: .init(color: .green, tapped: squareTapped(squareView:))),
-            .init(2, square: .init(color: .blue, tapped: squareTapped(squareView:)))
+            .init(square: .init(color: .red, tapped: squareTapped(index:))),
+            .init(square: .init(color: .green, tapped: squareTapped(index:))),
+            .init(square: .init(color: .blue, tapped: squareTapped(index:)))
         ]
     }
     
@@ -161,6 +159,7 @@ class SwipingViewController: UICollectionViewController,
                 withReuseIdentifier: "game", for: indexPath) as? GameCell else {
             fatalError()
         }
+        gameCell.index = indexPath.item
         gameCell.settings = gameSettings[indexPath.item]
         return gameCell
     }
@@ -202,8 +201,7 @@ class SwipingViewController: UICollectionViewController,
     }
     
     /// Swap color of tapped cell with color of its succeeding cell
-    func squareTapped(squareView: SquareView) {
-        guard let index = squareView.index else { return }
+    func squareTapped(index: Int) {
         let currentColor = gameSettings[index].square.color
         let indexOfNextCell = (index + 1) % gameSettings.count
         gameSettings[index].square.color = gameSettings[indexOfNextCell].square.color
@@ -217,11 +215,11 @@ class SwipingViewController: UICollectionViewController,
 
 ```swift
 class GameCell: UICollectionViewCell {
+    var index: Int?
     var settings: GameSettings? {
         didSet {
             guard let settings = settings else { return }
             
-            squareView.index = settings.index
             squareView.color = settings.square.color
             squareView.tapped = settings.square.tapped
         }
@@ -245,37 +243,38 @@ class GameCell: UICollectionViewCell {
 }
 ```
 
-**Square.swift**:
+**SquareView.swift**:
 
 ```swift
 class SquareView: UIView {
-    let square = UIView()
-    var index: Int?
-    var tapped: ((SquareView) -> Void)?
+    private let squareView = UIView()
+    
+    var tapped: ((Int) -> Void)?
     var color: UIColor? {
         didSet {
-            square.backgroundColor = color
+            squareView.backgroundColor = color
         }
     }
-    var widthConstraint: NSLayoutConstraint
-    var heightConstraint: NSLayoutConstraint
+    
+    private var widthConstraint: NSLayoutConstraint
+    private var heightConstraint: NSLayoutConstraint
     
     init() {
         widthConstraint = NSLayoutConstraint()
         heightConstraint = NSLayoutConstraint()
         super.init(frame: .zero)
         backgroundColor = .clear
-        addSubview(square)
-        widthConstraint = square.widthAnchor.constraint(equalToConstant: .zero)
-        heightConstraint = square.heightAnchor.constraint(equalToConstant: .zero)
-        square.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(squareView)
+        widthConstraint = squareView.widthAnchor.constraint(equalToConstant: .zero)
+        heightConstraint = squareView.heightAnchor.constraint(equalToConstant: .zero)
+        squareView.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            square.topAnchor.constraint(equalTo: topAnchor),
-            square.leftAnchor.constraint(equalTo: leftAnchor),
+            squareView.topAnchor.constraint(equalTo: topAnchor),
+            squareView.leftAnchor.constraint(equalTo: leftAnchor),
             heightConstraint,
             widthConstraint
         ])
-        square.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
+        squareView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
     }
     
     required init?(coder: NSCoder) {
@@ -295,8 +294,16 @@ class SquareView: UIView {
         heightConstraint.constant = length
     }
     
+    private var gameCell: GameCell? {
+        let contentView = superview
+        let collectionViewCell = contentView?.superview
+        return collectionViewCell as? GameCell
+    }
+    
     @objc func tapped(gesture: UITapGestureRecognizer) {
-        self.tapped?(self)
+        if let index = gameCell?.index {
+            tapped?(index)
+        }
     }
 }
 ```
