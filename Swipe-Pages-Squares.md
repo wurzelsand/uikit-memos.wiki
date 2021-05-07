@@ -219,7 +219,8 @@ class GameCell: UICollectionViewCell {
     var settings: GameSettings? {
         didSet {
             guard let settings = settings else { return }
-            
+
+            squareView.index = index
             squareView.color = settings.square.color
             squareView.tapped = settings.square.tapped
         }
@@ -249,6 +250,7 @@ class GameCell: UICollectionViewCell {
 class SquareView: UIView {
     private let squareView = UIView()
     
+    var index: Int?
     var tapped: ((Int) -> Void)?
     var color: UIColor? {
         didSet {
@@ -294,14 +296,8 @@ class SquareView: UIView {
         heightConstraint.constant = length
     }
     
-    private var gameCell: GameCell? {
-        let contentView = superview
-        let collectionViewCell = contentView?.superview
-        return collectionViewCell as? GameCell
-    }
-    
     @objc func tapped(gesture: UITapGestureRecognizer) {
-        if let index = gameCell?.index {
+        if let index = index {
             tapped?(index)
         }
     }
