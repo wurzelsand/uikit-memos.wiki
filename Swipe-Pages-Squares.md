@@ -219,27 +219,44 @@ class GameCell: UICollectionViewCell {
     var settings: GameSettings? {
         didSet {
             guard let settings = settings else { return }
-
+            
             squareView.index = index
             squareView.color = settings.square.color
             squareView.tapped = settings.square.tapped
         }
     }
     
-    private var squareView: SquareView
+    private var squareView = SquareView()
+    private var squareWidthConstraint: NSLayoutConstraint
+    private var squareHeightConstraint: NSLayoutConstraint
         
     override init(frame: CGRect) {
-        self.squareView = SquareView()
+        squareWidthConstraint = squareView.widthAnchor.constraint(equalToConstant: .zero)
+        squareHeightConstraint = squareView.heightAnchor.constraint(equalToConstant: .zero)
         super.init(frame: frame)
         contentView.translatesAutoresizingMaskIntoConstraints = false
         contentView.constrainEdges(to: safeAreaLayoutGuide)
         contentView.addSubview(squareView)
         squareView.translatesAutoresizingMaskIntoConstraints = false
-        squareView.constrainEdges(to: contentView)
+        squareView.constrainEqual(to: contentView, .top)
+        squareView.constrainEqual(to: contentView, .centerX)
+        NSLayoutConstraint.activate([squareWidthConstraint, squareHeightConstraint])
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let shortSide: CGFloat
+        if contentView.bounds.width < contentView.bounds.height {
+            shortSide = contentView.bounds.width
+        } else {
+            shortSide = contentView.bounds.height
+        }
+        squareWidthConstraint.constant = shortSide
+        squareHeightConstraint.constant = shortSide
     }
 }
 ```
@@ -249,6 +266,7 @@ class GameCell: UICollectionViewCell {
 ```swift
 class SquareView: UIView {
     private let squareView = UIView()
+    private let label = UILabel()
     
     var index: Int?
     var tapped: ((Int) -> Void)?
@@ -258,42 +276,23 @@ class SquareView: UIView {
         }
     }
     
-    private var widthConstraint: NSLayoutConstraint
-    private var heightConstraint: NSLayoutConstraint
-    
     init() {
-        widthConstraint = NSLayoutConstraint()
-        heightConstraint = NSLayoutConstraint()
         super.init(frame: .zero)
         backgroundColor = .clear
         addSubview(squareView)
-        widthConstraint = squareView.widthAnchor.constraint(equalToConstant: .zero)
-        heightConstraint = squareView.heightAnchor.constraint(equalToConstant: .zero)
         squareView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            squareView.topAnchor.constraint(equalTo: topAnchor),
-            squareView.leftAnchor.constraint(equalTo: leftAnchor),
-            heightConstraint,
-            widthConstraint
-        ])
-        squareView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(gesture:))))
+        squareView.constrainEdges(to: self)
+        squareView.addGestureRecognizer(UITapGestureRecognizer(target: self,
+                                                               action: #selector(tapped(gesture:))))
+        squareView.addSubview(label)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.constrainEqual(to: squareView, .centerX)
+        label.constrainEqual(to: squareView, .centerY)
+        label.text = "Square"
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-    
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        
-        let length: CGFloat
-        if bounds.width < bounds.height {
-            length = bounds.width
-        } else {
-            length = bounds.height
-        }
-        widthConstraint.constant = length
-        heightConstraint.constant = length
     }
     
     @objc func tapped(gesture: UITapGestureRecognizer) {
