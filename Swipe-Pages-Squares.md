@@ -148,6 +148,8 @@ class SwipingViewController: UICollectionViewController,
     override func viewDidLoad() {
         super.viewDidLoad()
         guard let collectionView = collectionView else { return }
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        collectionView.constrainEdges(to: view.safeAreaLayoutGuide)
         collectionView.backgroundColor = .gray
         collectionView.isPagingEnabled = true
         collectionView.register(GameCell.self, forCellWithReuseIdentifier: "game")
@@ -234,12 +236,10 @@ class GameCell: UICollectionViewCell {
         squareWidthConstraint = squareView.widthAnchor.constraint(equalToConstant: .zero)
         squareHeightConstraint = squareView.heightAnchor.constraint(equalToConstant: .zero)
         super.init(frame: frame)
-        contentView.translatesAutoresizingMaskIntoConstraints = false
-        contentView.constrainEdges(to: safeAreaLayoutGuide)
         contentView.addSubview(squareView)
         squareView.translatesAutoresizingMaskIntoConstraints = false
         squareView.constrainEqual(to: contentView, .top)
-        squareView.constrainEqual(to: contentView, .centerX)
+        squareView.constrainEqual(to: contentView, .left)
         NSLayoutConstraint.activate([squareWidthConstraint, squareHeightConstraint])
     }
     
