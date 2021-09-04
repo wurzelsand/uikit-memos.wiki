@@ -51,18 +51,18 @@ class TwelveCirclesUIView: UIView {
     
     func drawTwelveCircles(around center: CGPoint, encasingRadius: CGFloat, radius: CGFloat, context: CGContext) {
         let unitCircle: [(x: CGFloat, y: CGFloat)] = [
-            (1 / 2, sqrt(3) / 2),   // 60º
-            (sqrt(3) / 2, 1 / 2),   // 30º
-            (1, 0),                 // 0º
-            (sqrt(3) / 2, -1 / 2),  // 330º
-            (1 / 2, -sqrt(3) / 2),  // 300º
-            (0, -1),                // 270º
-            (-1 / 2, -sqrt(3) / 2), // 240º
-            (-sqrt(3) / 2, -1 / 2), // 210º
-            (-1, 0),                // 180º
-            (-sqrt(3) / 2, 1 / 2),  // 150º
-            (-1 / 2, sqrt(3) / 2),  // 120º
-            (0, 1)                  // 90º
+            (1 / 2, -sqrt(3) / 2),  // 300º =  1 o'clock
+            (sqrt(3) / 2, -1 / 2),  // 330º =  2 o'clock
+            (1, 0),                 //   0º =  3 o'clock
+            (sqrt(3) / 2, 1 / 2),   //  30º =  4 o'clock
+            (1 / 2, sqrt(3) / 2),   //  60º =  5 o'clock
+            (0, 1),                 //  90º =  6 o'clock
+            (-1 / 2, sqrt(3) / 2),  // 120º =  7 o'clock
+            (-sqrt(3) / 2, 1 / 2),  // 150º =  8 o'clock
+            (-1, 0),                // 180º =  9 o'clock
+            (-sqrt(3) / 2, -1 / 2), // 210º = 10 o'clock
+            (-1 / 2, -sqrt(3) / 2), // 240º = 11 o'clock
+            (0, -1),                // 270º = 12 o'clock
         ]
         let scale = encasingRadius - radius
         for point in unitCircle {
