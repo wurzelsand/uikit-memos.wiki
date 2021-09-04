@@ -1,3 +1,3 @@
 # UIPageViewController
 
-<a><image src="images/pageviewcontroller.gif"></a>
+<a><img src="images/pageviewcontroller.gif" width=300></a>
