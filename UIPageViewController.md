@@ -203,7 +203,7 @@ extension ViewController: UIPageViewControllerDataSource {
 
 ## Anmerkungen
 
-* Ich habe keine Möglichkeit gefunden, die `navigationOrientation` eines `UIPageViewControllers` zu ändern, wenn sich die Ausrichtung des Bildschirms ändert. Daher habe ich zwei `UIPageViewController` instanziert. Beim Ändern der Ausrichtung des Bildschirms, wechsle ich zwischen den beiden *Controllern*, indem ich dessen `UIView` in den Vordergrund schiebe. `updateScrollDirection` setzt dabei jedesmal den Index neu, so dass immer der aktuelle `PageTextViewController` angezeigt wird.
+* Ich habe keine Möglichkeit gefunden, die `navigationOrientation` eines `UIPageViewControllers` zu ändern, wenn sich die Ausrichtung des Bildschirms ändert. Daher habe ich zwei `UIPageViewController` instanziert. Beim Ändern der Ausrichtung des Bildschirms, wechsle ich zwischen den beiden *PageControllern*, indem ich das `UIView` des entsprechenden *PageControllers* in den Vordergrund schiebe. `updateScrollDirection` setzt dabei jedesmal den Index neu, so dass immer der aktuelle `PageTextViewController` angezeigt wird.
 
 * Die Zeile `addChild(pageController)` ist nicht zwingend nötig. Alleine durch `view.addSubview(pageController.view)` wird er sichtbar. Die Zeile bewirkt einfach nur, dass beim Ändern der Bildschirmausrichtung nicht nur der *ViewController* sondern auch dessen *pageController* informiert werden.
 
