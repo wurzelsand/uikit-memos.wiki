@@ -116,10 +116,10 @@ class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.view.backgroundColor = .red
-        self.setupPageController(horizontalPageController)
-        self.setupPageController(verticalPageController)
-        self.updateScrollDirection()
+        view.backgroundColor = .red
+        setupPageController(horizontalPageController)
+        setupPageController(verticalPageController)
+        updateScrollDirection()
     }
     
     private func setupPageController(_ pageController: UIPageViewController) {
@@ -130,14 +130,7 @@ class ViewController: UIViewController {
         view.addSubview(pageController.view)
         NSLayoutConstraint.activate(pageController.view.constrainEdges(to: view.safeAreaLayoutGuide))
     }
-    
-    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
-        super.viewWillTransition(to: size, with: coordinator)
-        coordinator.animate(alongsideTransition: nil) { _ in
-            self.updateScrollDirection()
-        }
-    }
-    
+        
     private func updateScrollDirection() {
         if view.safeAreaLayoutGuide.layoutFrame.layoutOrientation == .landscape {
             let currentIndex = (horizontalPageController.viewControllers?.first as? PageTextViewController)?.index ?? 0
@@ -149,6 +142,14 @@ class ViewController: UIViewController {
             horizontalPageController.setViewControllers([PageTextViewController(page: pages[currentIndex])], direction: .forward, animated: true)
         }
     }
+
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: nil) { _ in
+            self.updateScrollDirection()
+        }
+    }
+
 }
 
 extension ViewController: UIPageViewControllerDataSource {
